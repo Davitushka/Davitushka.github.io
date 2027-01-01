@@ -84,7 +84,19 @@ if ('IntersectionObserver' in window) {
       .filter(entry => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-    if (visible) currentYear.textContent = visible.target.dataset.year;
+    if (visible) {
+      const chapter = visible.target;
+      currentYear.textContent = chapter.dataset.year;
+
+      let railId = chapter.id;
+      if (chapter.classList.contains('lost') || chapter.classList.contains('why-code')) railId = 'origin';
+      if (chapter.id === 'lessons') railId = 'site';
+      if (chapter.id === 'letter') railId = 'haru';
+
+      document.querySelectorAll('[data-rail]').forEach(link => {
+        link.classList.toggle('active', link.dataset.rail === railId);
+      });
+    }
   }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.4] });
 
   chapters.forEach(chapter => chapterObserver.observe(chapter));
@@ -116,3 +128,26 @@ document.getElementById('memoryClose').addEventListener('click', closeMemory);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && memoryCard.classList.contains('open')) closeMemory();
 });
+
+const homeScene = document.getElementById('home');
+const canAnimateRoom = window.matchMedia('(pointer: fine)').matches
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (homeScene && canAnimateRoom) {
+  let frame;
+  homeScene.addEventListener('pointermove', event => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const bounds = homeScene.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      homeScene.style.setProperty('--room-x', `${x * -12}px`);
+      homeScene.style.setProperty('--room-y', `${y * -8}px`);
+    });
+  });
+
+  homeScene.addEventListener('pointerleave', () => {
+    homeScene.style.setProperty('--room-x', '0px');
+    homeScene.style.setProperty('--room-y', '0px');
+  });
+}
