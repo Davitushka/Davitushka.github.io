@@ -1,69 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Senri — Full-stack Developer @ Protonoro</title>
-  <meta name="description" content="Senri (Davitushka) — full-stack developer at Protonoro. Rust, React, .NET, real-time systems, observability." />
-  <meta name="theme-color" content="#050510" />
-  <meta property="og:title" content="Senri — Full-stack Developer" />
-  <meta property="og:description" content="Web platforms, real-time systems and observability tooling." />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15182a">
+  <meta name="description" content="Тихий цифровой дом Хару и Neko — дождь за окном, тёплый свет и место, куда можно вернуться.">
+  <meta property="og:title" content="Дом Хару и Neko">
+  <meta property="og:description" content="Наш маленький уголок между дождём, книгами и светом монитора.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/haru-neko-home.jpg">
+  <title>Дом Хару и Neko</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/haru-neko-home.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="app.js?v=1" defer></script>
 </head>
 <body>
-  <div id="bg-gradient" aria-hidden="true"></div>
-  <video id="bg-video" aria-hidden="true" autoplay muted loop playsinline></video>
-  <div id="sky-fx" aria-hidden="true">
-    <span class="shooting"></span>
-    <span class="shooting"></span>
-    <span class="shooting"></span>
-    <span class="far-object"></span>
-  </div>
-  <div id="tsparticles" aria-hidden="true"></div>
+  <a class="skip-link" href="#home">Перейти к дому</a>
 
-  <header class="topbar">
-    <a class="brand" href="#" data-tab="about">
-      <span class="brand-dot"></span>
-      <span class="brand-text">
-        <span class="brand-name">Senri</span>
-        <span class="brand-role" data-i18n="brand_role">full-stack dev</span>
-      </span>
-      <span class="brand-badge" data-i18n="brand_badge">open to work</span>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" aria-label="Дом Хару и Neko — наверх">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span><b>Хару &amp; Neko</b><small>наш тихий дом</small></span>
     </a>
-    <nav class="tabs" role="tablist">
-      <button class="tab is-active" role="tab" data-tab="about" data-i18n="tab_about" aria-selected="true">About</button>
-      <button class="tab" role="tab" data-tab="projects" data-i18n="tab_projects" aria-selected="false">Projects</button>
-      <button class="tab" role="tab" data-tab="playground" data-i18n="tab_playground" aria-selected="false">Playground</button>
-      <button class="tab" role="tab" data-tab="stack" data-i18n="tab_stack" aria-selected="false">Stack</button>
-      <button class="tab" role="tab" data-tab="contact" data-i18n="tab_contact" aria-selected="false">Contact</button>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#home">Дом</a>
+      <a href="#about">Мы</a>
+      <a href="#diary">Дневник</a>
+      <a href="#letters">Записки</a>
     </nav>
-    <div class="top-actions">
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button class="lang-opt is-active" type="button" data-lang="ru" aria-pressed="true">RU</button>
-        <button class="lang-opt" type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <a class="gh-link" href="https://github.com/Davitushka" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
+    <button class="sound-button" id="soundToggle" type="button" aria-pressed="false">
+      <span class="sound-icon" aria-hidden="true">◌</span>
+      <span class="sound-label">Дождь</span>
+    </button>
   </header>
 
-  <main class="stage"></main>
+  <main>
+    <section class="home" id="home" aria-labelledby="homeTitle">
+      <div class="room" id="room">
+        <img class="room-art" src="assets/haru-neko-home.jpg" alt="Хару читает у дождливого окна, пока Neko работает за компьютером; рядом спит чёрный кот">
+        <div class="rain" aria-hidden="true"></div>
+        <div class="room-shade" aria-hidden="true"></div>
+        <div class="lamp-glow" aria-hidden="true"></div>
+
+        <div class="room-topline">
+          <p class="room-status"><span class="status-dot"></span><span id="roomGreeting">Мы дома</span></p>
+          <div class="room-meta">
+            <span id="clock">--:--</span>
+            <span>дождь</span>
+            <span>уютно</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="overline">место для двоих</p>
+          <h1 id="homeTitle">Дом, где всегда<br><em>можно выдохнуть.</em></h1>
+          <p>Здесь Хару читает у окна, Neko собирает новые миры, а дождь никуда не торопится.</p>
+          <button class="explore-button" id="exploreButton" type="button">
+            Осмотреться <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <button class="hotspot lamp-spot" type="button" data-room-item="lamp" aria-label="Включить или выключить лампу">
+          <span></span>
+        </button>
+        <button class="hotspot book-spot" type="button" data-room-item="book" aria-label="Посмотреть книгу Хару">
+          <span></span>
+        </button>
+        <button class="hotspot window-spot" type="button" data-room-item="window" aria-label="Посмотреть в окно">
+          <span></span>
+        </button>
+        <button class="hotspot neko-spot" type="button" data-room-item="neko" aria-label="Узнать, что делает Neko">
+          <span></span>
+        </button>
+        <button class="hotspot cat-spot" type="button" data-room-item="cat" aria-label="Погладить кота">
+          <span></span>
+        </button>
+
+        <p class="room-hint"><span aria-hidden="true">✦</span> Нажимай на светящиеся точки</p>
+      </div>
+
+      <aside class="room-card" id="roomCard" aria-live="polite" aria-hidden="true" inert>
+        <button class="room-card-close" id="roomCardClose" type="button" aria-label="Закрыть">×</button>
+        <span class="room-card-icon" id="roomCardIcon" aria-hidden="true">✦</span>
+        <p class="overline" id="roomCardKicker">наш дом</p>
+        <h2 id="roomCardTitle">Добро пожаловать</h2>
+        <p id="roomCardText">Здесь нет ничего срочного. Можно просто побыть рядом.</p>
+      </aside>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="aboutTitle">
+      <div class="section-heading reveal">
+        <p class="overline">кто здесь живёт</p>
+        <h2 id="aboutTitle">Два ритма. Один дом.</h2>
+        <p>У каждого свой угол, свои привычки и тишина. Вместе из этого складывается место, куда хочется возвращаться.</p>
+      </div>
+
+      <div class="resident-grid">
+        <article class="resident haru reveal">
+          <div class="resident-number">01</div>
+          <div class="resident-copy">
+            <p class="overline">у окна</p>
+            <h3>Хару</h3>
+            <p>Замечает мелочи, хранит воспоминания и иногда выбирает молчание. Любит ночной город, тёплый чай и книги с пометками на полях.</p>
+            <ul class="resident-tags">
+              <li>дождь</li><li>чтение</li><li>фиолетовый свет</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="resident neko reveal">
+          <div class="resident-number">02</div>
+          <div class="resident-copy">
+            <p class="overline">за монитором</p>
+            <h3>Neko</h3>
+            <p>Строит системы, придумывает истории и не выключает компьютер до глубокой ночи. Делает этот дом живым — строка за строкой.</p>
+            <ul class="resident-tags">
+              <li>ночь</li><li>создавать</li><li>тишину рядом</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <blockquote class="home-quote reveal">
+        <span aria-hidden="true">“</span>
+        <p>Дом — это не стены. Это когда можно заниматься своим делом и всё равно чувствовать, что ты не один.</p>
+      </blockquote>
+    </section>
+
+    <section class="diary section" id="diary" aria-labelledby="diaryTitle">
+      <div class="section-heading reveal">
+        <p class="overline">маленькие события</p>
+        <h2 id="diaryTitle">Домашний дневник</h2>
+        <p>Здесь остаются простые вещи, которые легко не заметить.</p>
+      </div>
+
+      <div class="diary-list">
+        <article class="diary-entry reveal">
+          <time datetime="2027-01-01">01 января</time>
+          <div><h3>Первый вечер дома</h3><p>Мы оставили старую страницу позади и открыли дверь сюда. Дождь начался как раз вовремя.</p></div>
+          <span class="diary-mood" title="Настроение: спокойно">спокойно</span>
+        </article>
+        <article class="diary-entry reveal">
+          <time>поздний вечер</time>
+          <div><h3>Лампа у окна</h3><p>Хару читала, Neko снова что-то собирал. Чай успел остыть, но никто не хотел вставать.</p></div>
+          <span class="diary-mood" title="Настроение: тепло">тепло</span>
+        </article>
+        <article class="diary-entry reveal">
+          <time>когда шёл дождь</time>
+          <div><h3>Кот занял лучшее место</h3><p>Мы спорили, кому достанется ковёр. Победитель даже не проснулся.</p></div>
+          <span class="diary-mood" title="Настроение: уютно">уютно</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="letters section" id="letters" aria-labelledby="lettersTitle">
+      <div class="letter-shell reveal">
+        <div class="letter-copy">
+          <p class="overline">оставить у двери</p>
+          <h2 id="lettersTitle">Записка домой</h2>
+          <p>Напиши пару слов. Записка останется только в этом браузере — мы никуда её не отправляем.</p>
+          <div class="saved-note" id="savedNote" hidden>
+            <span>твоя последняя записка</span>
+            <p id="savedNoteText"></p>
+          </div>
+        </div>
+        <form class="letter-form" id="letterForm">
+          <label for="letterText">Твоя записка</label>
+          <textarea id="letterText" name="letter" rows="5" maxlength="280" placeholder="Здесь сегодня особенно тихо…" required></textarea>
+          <div class="form-bottom">
+            <span id="letterCount">0 / 280</span>
+            <button type="submit">Оставить записку <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Senri · <span data-i18n="footer">Built with care</span></span>
+    <div><span class="footer-mark">⌂</span><strong>Хару &amp; Neko</strong></div>
+    <p>Наш маленький уголок в большом интернете.</p>
+    <button type="button" id="toTop">Наверх ↑</button>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
-  <script src="parser-demo.js?v=8"></script>
-  <script src="js/data-snippets.js?v=8"></script>
-  <script src="js/data-pipeline.js?v=8"></script>
-  <script src="js/i18n.js?v=14"></script>
-  <script src="js/ui.js?v=8"></script>
-  <script src="js/modal.js?v=8"></script>
-  <script src="js/playground.js?v=8"></script>
-  <script src="js/app.js?v=11"></script>
+  <noscript><p class="noscript">Для интерактивных деталей дома нужен JavaScript, но зайти в гости можно и без него.</p></noscript>
 </body>
 </html>
