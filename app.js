@@ -1,111 +1,65 @@
-const room = document.getElementById('room');
-const roomCard = document.getElementById('roomCard');
-const cardIcon = document.getElementById('roomCardIcon');
-const cardKicker = document.getElementById('roomCardKicker');
-const cardTitle = document.getElementById('roomCardTitle');
-const cardText = document.getElementById('roomCardText');
+const body = document.body;
+const boot = document.getElementById('boot');
+const enterStory = document.getElementById('enterStory');
+const progressBar = document.getElementById('progressBar');
+const currentYear = document.getElementById('currentYear');
+const memoryCard = document.getElementById('memoryCard');
+const memoryLabel = document.getElementById('memoryLabel');
+const memoryTitle = document.getElementById('memoryTitle');
+const memoryText = document.getElementById('memoryText');
 
-const roomItems = {
-  lamp: {
-    icon: '☼',
-    kicker: 'тёплый свет',
-    title: 'Лампа у окна',
-    on: 'Свет снова включён. Хару говорит, что так читать уютнее.',
-    off: 'Лампа погасла. Остался только холодный свет дождливого города.'
+const homeMemories = {
+  fire: {
+    label: 'финальная глава',
+    title: 'Огонь не торопится',
+    text: 'Здесь нет дедлайна и следующего релиза. Только тихий вечер, тепло и место, куда можно вернуться.'
   },
   book: {
-    icon: '⌁',
-    kicker: 'сегодня на полях',
-    title: 'Книга Хару',
-    text: '«Некоторые места становятся домом не сразу. Сначала ты просто однажды решаешь остаться». На полях нарисована маленькая кошачья лапа.'
-  },
-  window: {
-    icon: '⋮',
-    kicker: 'за стеклом',
-    title: 'Город не спит',
-    text: 'Дождь размывает вывески и окна соседних домов. Отсюда весь город кажется тише, чем он есть на самом деле.'
-  },
-  neko: {
-    icon: '⌘',
-    kicker: 'за монитором',
-    title: 'Neko снова создаёт',
-    text: 'На экране десятки строк, заметки и недопитый чай. Если спросить, скоро ли он закончит, ответ всегда один: «ещё чуть-чуть».'
+    label: 'Хару',
+    title: 'Страница с пометкой',
+    text: '«Живым становится не то, что никогда не ошибается, а то, что сохраняет след от каждой ошибки».'
   },
   cat: {
-    icon: '⌇',
-    kicker: 'хозяин дома',
-    title: 'Кот доволен',
-    text: 'Он слегка приоткрыл один глаз, принял поглаживание как должное и снова уснул. Ковёр официально занят.'
+    label: 'хозяин дома',
+    title: 'Лучшее место снова занято',
+    text: 'Кот пережил все редизайны страницы и не считает нужным открывать pull request.'
   }
 };
 
-function openRoomCard(itemId) {
-  const item = roomItems[itemId];
-  if (!item) return;
-
-  if (itemId === 'lamp') {
-    const isOff = room.classList.toggle('lamp-off');
-    localStorage.setItem('home-lamp-off', String(isOff));
-    cardText.textContent = isOff ? item.off : item.on;
-  } else {
-    cardText.textContent = item.text;
-  }
-
-  cardIcon.textContent = item.icon;
-  cardKicker.textContent = item.kicker;
-  cardTitle.textContent = item.title;
-  roomCard.classList.add('open');
-  roomCard.removeAttribute('inert');
-  roomCard.setAttribute('aria-hidden', 'false');
+function closeBoot({ moveFocus = true } = {}) {
+  boot.classList.add('closed');
+  boot.setAttribute('aria-hidden', 'true');
+  boot.setAttribute('inert', '');
+  body.classList.remove('booting');
+  if (moveFocus) document.querySelector('.header .logo').focus({ preventScroll: true });
 }
 
-document.querySelectorAll('[data-room-item]').forEach(button => {
-  button.addEventListener('click', () => openRoomCard(button.dataset.roomItem));
-});
-
-document.getElementById('roomCardClose').addEventListener('click', () => {
-  roomCard.classList.remove('open');
-  roomCard.setAttribute('inert', '');
-  roomCard.setAttribute('aria-hidden', 'true');
-});
-
-if (localStorage.getItem('home-lamp-off') === 'true') {
-  room.classList.add('lamp-off');
+function openBoot() {
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  boot.classList.remove('closed');
+  boot.removeAttribute('aria-hidden');
+  boot.removeAttribute('inert');
+  body.classList.add('booting');
+  enterStory.focus({ preventScroll: true });
 }
 
-function updateClock() {
-  const now = new Date();
-  document.getElementById('clock').textContent = now.toLocaleTimeString('ru-RU', {
-    hour: '2-digit',
-    minute: '2-digit'
-  });
+enterStory.addEventListener('click', () => closeBoot());
 
-  const hour = now.getHours();
-  const greeting = hour < 6
-    ? 'Дом не спит'
-    : hour < 12
-      ? 'Тихое утро'
-      : hour < 18
-        ? 'Мы дома'
-        : 'Тёплый вечер';
-  document.getElementById('roomGreeting').textContent = greeting;
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !boot.classList.contains('closed')) closeBoot();
+});
+
+document.getElementById('restartStory').addEventListener('click', openBoot);
+
+function updateProgress() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
 }
 
-updateClock();
-setInterval(updateClock, 30_000);
-
-const header = document.getElementById('siteHeader');
-const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 30);
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
-
-document.getElementById('exploreButton').addEventListener('click', () => {
-  document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
-});
-
-document.getElementById('toTop').addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+updateProgress();
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
 
 const revealObserver = 'IntersectionObserver' in window
   ? new IntersectionObserver(entries => {
@@ -123,78 +77,42 @@ document.querySelectorAll('.reveal').forEach(element => {
   else element.classList.add('visible');
 });
 
-const letterForm = document.getElementById('letterForm');
-const letterText = document.getElementById('letterText');
-const letterCount = document.getElementById('letterCount');
-const formMessage = document.getElementById('formMessage');
-const savedNote = document.getElementById('savedNote');
-const savedNoteText = document.getElementById('savedNoteText');
+if ('IntersectionObserver' in window) {
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const chapterObserver = new IntersectionObserver(entries => {
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-function showSavedNote(value) {
-  if (!value) return;
-  savedNoteText.textContent = value;
-  savedNote.hidden = false;
+    if (visible) currentYear.textContent = visible.target.dataset.year;
+  }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.4] });
+
+  chapters.forEach(chapter => chapterObserver.observe(chapter));
 }
 
-showSavedNote(localStorage.getItem('haru-neko-note'));
-letterText.addEventListener('input', () => {
-  letterCount.textContent = `${letterText.value.length} / 280`;
-  formMessage.textContent = '';
-});
-
-letterForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const note = letterText.value.trim();
-  if (!note) return;
-  localStorage.setItem('haru-neko-note', note);
-  showSavedNote(note);
-  letterForm.reset();
-  letterCount.textContent = '0 / 280';
-  formMessage.textContent = 'Записка осталась дома. Спасибо.';
-});
-
-let audioContext;
-let rainSource;
-let rainGain;
-const soundToggle = document.getElementById('soundToggle');
-
-function createRainSound() {
-  audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  const seconds = 3;
-  const buffer = audioContext.createBuffer(2, audioContext.sampleRate * seconds, audioContext.sampleRate);
-
-  for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
-    const data = buffer.getChannelData(channel);
-    let last = 0;
-    for (let i = 0; i < data.length; i += 1) {
-      const white = Math.random() * 2 - 1;
-      last = last * 0.985 + white * 0.015;
-      data[i] = last * 2.2;
-    }
-  }
-
-  rainSource = audioContext.createBufferSource();
-  const filter = audioContext.createBiquadFilter();
-  rainGain = audioContext.createGain();
-  rainSource.buffer = buffer;
-  rainSource.loop = true;
-  filter.type = 'lowpass';
-  filter.frequency.value = 1400;
-  rainGain.gain.value = 0.035;
-  rainSource.connect(filter).connect(rainGain).connect(audioContext.destination);
-  rainSource.start();
+function openMemory(itemId) {
+  const item = homeMemories[itemId];
+  if (!item) return;
+  memoryLabel.textContent = item.label;
+  memoryTitle.textContent = item.title;
+  memoryText.textContent = item.text;
+  memoryCard.classList.add('open');
+  memoryCard.removeAttribute('inert');
+  memoryCard.setAttribute('aria-hidden', 'false');
 }
 
-soundToggle.addEventListener('click', async () => {
-  const turningOn = soundToggle.getAttribute('aria-pressed') !== 'true';
+function closeMemory() {
+  memoryCard.classList.remove('open');
+  memoryCard.setAttribute('inert', '');
+  memoryCard.setAttribute('aria-hidden', 'true');
+}
 
-  if (turningOn) {
-    if (!audioContext || audioContext.state === 'closed') createRainSound();
-    if (audioContext.state === 'suspended') await audioContext.resume();
-  } else if (audioContext?.state === 'running') {
-    await audioContext.suspend();
-  }
+document.querySelectorAll('[data-home-item]').forEach(button => {
+  button.addEventListener('click', () => openMemory(button.dataset.homeItem));
+});
 
-  soundToggle.setAttribute('aria-pressed', String(turningOn));
-  soundToggle.querySelector('.sound-icon').textContent = turningOn ? '◉' : '◌';
+document.getElementById('memoryClose').addEventListener('click', closeMemory);
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && memoryCard.classList.contains('open')) closeMemory();
 });
