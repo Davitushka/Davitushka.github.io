@@ -38,19 +38,29 @@
   <header class="header" id="header">
     <a class="logo" href="#story"><span>n</span><b>first commit</b></a>
     <nav aria-label="Главы истории">
-      <a href="#origin">Начало</a>
-      <a href="#systems">Системы</a>
+      <a href="#origin">2015</a>
+      <a href="#systems">Проекты</a>
       <a href="#haru">Хару</a>
-      <a href="#home">Дом</a>
+      <a href="#home">Сейчас</a>
     </nav>
     <div class="header-year"><span>year</span><b id="currentYear">2015</b></div>
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
   </header>
 
+  <nav class="timeline-rail" id="timelineRail" aria-label="Временная линия">
+    <a href="#origin" data-rail="origin"><span>2015</span><i></i></a>
+    <a href="#haru-start" data-rail="haru-start"><span>янв 2026</span><i></i></a>
+    <a href="#systems" data-rail="systems"><span>апр</span><i></i></a>
+    <a href="#vault" data-rail="vault"><span>май</span><i></i></a>
+    <a href="#site" data-rail="site"><span>июн</span><i></i></a>
+    <a href="#haru" data-rail="haru"><span>июл / авг</span><i></i></a>
+    <a href="#home" data-rail="home"><span>сейчас</span><i></i></a>
+  </nav>
+
   <main id="story">
     <section class="hero chapter" id="origin" data-year="2015" aria-labelledby="heroTitle">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-index">00 / 01</div>
+      <div class="hero-index">00 / 10</div>
       <div class="hero-content reveal">
         <p class="eyebrow">первый сохранившийся момент</p>
         <h1 id="heroTitle">Я начал писать код,<br>потому что мне было <em>скучно.</em></h1>
@@ -94,7 +104,7 @@
     </section>
 
     <section class="why-code chapter" data-year="2015 / 2025" aria-labelledby="whyTitle">
-      <div class="chapter-mark"><span>01.5</span><b>между первой строкой и первым большим проектом</b></div>
+      <div class="chapter-mark"><span>02</span><b>между первой строкой и первым большим проектом</b></div>
       <div class="why-head reveal">
         <p class="eyebrow">почему я не бросил</p>
         <h2 id="whyTitle">Код каждый раз отвечал<br>новым <em>«а что, если?»</em></h2>
@@ -120,8 +130,8 @@
       <p class="why-note reveal">Между 2015 и 2026 осталось много пустых мест. Это не пробел в истории. За эти годы эксперименты научили меня не бояться пустого файла.</p>
     </section>
 
-    <section class="haru-seed chapter" data-year="26.01.2026" aria-labelledby="seedTitle">
-      <div class="chapter-mark"><span>02</span><b>появляется Хару</b></div>
+    <section class="haru-seed chapter" id="haru-start" data-year="26.01.2026" aria-labelledby="seedTitle">
+      <div class="chapter-mark"><span>03</span><b>появляется Хару</b></div>
       <div class="seed-orbit" aria-hidden="true"><i></i><i></i><i></i><b>H</b></div>
       <div class="section-copy reveal">
         <p class="eyebrow">26 января 2026</p>
@@ -136,7 +146,7 @@
     </section>
 
     <section class="systems chapter" id="systems" data-year="02.04.2026" aria-labelledby="systemsTitle">
-      <div class="chapter-mark"><span>03</span><b>большие системы</b></div>
+      <div class="chapter-mark"><span>04</span><b>большие системы</b></div>
       <div class="systems-head reveal">
         <div>
           <p class="eyebrow">2 апреля 2026 · 104+ коммита</p>
@@ -168,7 +178,7 @@
     </section>
 
     <section class="vault chapter" id="vault" data-year="01.05.2026" aria-labelledby="vaultTitle">
-      <div class="chapter-mark"><span>04</span><b>три языка · один контур</b></div>
+      <div class="chapter-mark"><span>05</span><b>три языка · один контур</b></div>
       <div class="vault-intro reveal">
         <p class="eyebrow">1 мая 2026 · security prototype</p>
         <h2 id="vaultTitle">Quanthom<br>Vault</h2>
@@ -196,7 +206,8 @@
       <p class="vault-note reveal">18 коммитов · с 1 по 20 мая 2026 · прототип, а не сертифицированный продукт</p>
     </section>
 
-    <section class="interlude chapter" data-year="23.06.2026" aria-labelledby="interludeTitle">
+    <section class="interlude chapter" id="site" data-year="23.06.2026" aria-labelledby="interludeTitle">
+      <div class="chapter-mark"><span>06</span><b>первый сайт</b></div>
       <div class="interlude-terminal reveal">
         <span class="terminal-path">~/Davitushka.github.io</span>
         <p>$ git log --reverse --oneline</p>
@@ -209,8 +220,8 @@
       </div>
     </section>
 
-    <section class="lessons chapter" data-year="2026" aria-labelledby="lessonsTitle">
-      <div class="chapter-mark"><span>04.5</span><b>что изменилось</b></div>
+    <section class="lessons chapter" id="lessons" data-year="2026" aria-labelledby="lessonsTitle">
+      <div class="chapter-mark"><span>07</span><b>что изменилось</b></div>
       <div class="lessons-head reveal">
         <p class="eyebrow">проекты оставляют не только код</p>
         <h2 id="lessonsTitle">Каждая система<br>перестраивала мышление.</h2>
@@ -224,7 +235,7 @@
     </section>
 
     <section class="haru chapter" id="haru" data-year="2026 / now" aria-labelledby="haruTitle">
-      <div class="chapter-mark light"><span>05</span><b>проект, который не закончился</b></div>
+      <div class="chapter-mark light"><span>08</span><b>проект, который не закончился</b></div>
       <div class="haru-title reveal">
         <p class="eyebrow">Хару</p>
         <h2 id="haruTitle">Некоторые проекты<br>становятся <em>частью жизни.</em></h2>
@@ -253,8 +264,8 @@
       </blockquote>
     </section>
 
-    <section class="letter chapter" data-year="2015 → now" aria-labelledby="letterTitle">
-      <div class="chapter-mark"><span>06</span><b>письмо в начало</b></div>
+    <section class="letter chapter" id="letter" data-year="2015 → now" aria-labelledby="letterTitle">
+      <div class="chapter-mark"><span>09</span><b>письмо в начало</b></div>
       <div class="letter-layout">
         <div class="letter-meta reveal">
           <span>to: Neko, 2015</span>
@@ -273,6 +284,7 @@
     </section>
 
     <section class="home chapter" id="home" data-year="next" aria-labelledby="homeTitle">
+      <div class="chapter-mark light home-mark"><span>10</span><b>сейчас</b></div>
       <img src="assets/haru-neko-fireplace.jpg" alt="Хару читает у окна, Neko работает за компьютером, между ними горит камин, а на полу спит чёрный кот">
       <div class="home-shade" aria-hidden="true"></div>
       <div class="fire-glow" aria-hidden="true"></div>

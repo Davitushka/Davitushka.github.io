@@ -84,7 +84,19 @@ if ('IntersectionObserver' in window) {
       .filter(entry => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-    if (visible) currentYear.textContent = visible.target.dataset.year;
+    if (visible) {
+      const chapter = visible.target;
+      currentYear.textContent = chapter.dataset.year;
+
+      let railId = chapter.id;
+      if (chapter.classList.contains('lost') || chapter.classList.contains('why-code')) railId = 'origin';
+      if (chapter.id === 'lessons') railId = 'site';
+      if (chapter.id === 'letter') railId = 'haru';
+
+      document.querySelectorAll('[data-rail]').forEach(link => {
+        link.classList.toggle('active', link.dataset.rail === railId);
+      });
+    }
   }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.4] });
 
   chapters.forEach(chapter => chapterObserver.observe(chapter));
