@@ -291,3 +291,21 @@ body{font-size:18px}
   .haru-releases small{font-size:14px}
   .next-commit{font-size:10px}
 }
+
+/* Project names lead each lesson row */
+.lessons-list article{grid-template-columns:230px minmax(190px,.65fr) minmax(320px,1.35fr);gap:42px;align-items:start}
+.lessons-list span{font:600 25px/1.25 Georgia,"Times New Roman",serif;color:#15171b;letter-spacing:-.02em;text-transform:none}
+.lessons-list h3{margin-top:2px;font:500 21px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:#555a5e}
+.lessons-list p{font-size:18px;line-height:1.72;color:#5d6165}
+
+@media(max-width:900px){
+  .lessons-list article{grid-template-columns:190px minmax(170px,.65fr) minmax(240px,1.35fr);gap:26px}
+  .lessons-list span{font-size:22px}
+  .lessons-list h3{font-size:19px}
+}
+@media(max-width:600px){
+  .lessons-list article{grid-template-columns:1fr;gap:8px}
+  .lessons-list span{font-size:23px}
+  .lessons-list h3{font-size:19px;margin-top:3px}
+  .lessons-list p{font-size:16px;margin-top:7px}
+}
