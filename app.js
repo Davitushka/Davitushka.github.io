@@ -128,3 +128,26 @@ document.getElementById('memoryClose').addEventListener('click', closeMemory);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && memoryCard.classList.contains('open')) closeMemory();
 });
+
+const homeScene = document.getElementById('home');
+const canAnimateRoom = window.matchMedia('(pointer: fine)').matches
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (homeScene && canAnimateRoom) {
+  let frame;
+  homeScene.addEventListener('pointermove', event => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const bounds = homeScene.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      homeScene.style.setProperty('--room-x', `${x * -12}px`);
+      homeScene.style.setProperty('--room-y', `${y * -8}px`);
+    });
+  });
+
+  homeScene.addEventListener('pointerleave', () => {
+    homeScene.style.setProperty('--room-x', '0px');
+    homeScene.style.setProperty('--room-y', '0px');
+  });
+}
