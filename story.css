@@ -223,3 +223,71 @@ body{font-size:var(--type-body)}
   .letter-meta{font-size:11px}
   .letter-body>p:not(.eyebrow){font-size:17px}
 }
+
+/* Readable scale: keep supporting text clearly legible */
+body{font-size:18px}
+.header nav{font-size:13px}
+.header-year{font-size:13px}
+.eyebrow{font-size:14px;letter-spacing:.16em}
+.chapter-mark{font-size:13px;letter-spacing:.12em}
+.boot-bar b{font-size:12px}
+.boot-line{font-size:14px}
+.hero-bottom p{font-size:18px}
+.hero-bottom a{font-size:14px}
+.first-commit{font-size:14px}
+.section-copy>p:last-child{font-size:18px}
+.archive-status{font-size:12px}
+.archive p,.archive .archive-more{font-size:16px}
+.archive time{font-size:13px}
+.why-head>p:last-child{font-size:18px}
+.why-grid span{font-size:13px}
+.why-grid p{font-size:17px}
+.why-note{font-size:20px}
+.seed-data{font-size:13px}
+.project-link{font-size:14px}
+.map-node small{font-size:13px}
+.map-node b{font-size:clamp(16px,1.5vw,21px)}
+.project-story p{font-size:17px}
+.project-story .project-lead{font-size:28px}
+.project-story li{font-size:14px}
+.system-notes small{font-size:13px}
+.system-notes p{font-size:16px}
+.vault-intro>p:not(.eyebrow){font-size:17px}
+.vault-layers article>span{font-size:13px}
+.vault-layers small{font-size:13px}
+.vault-layers p{font-size:14px}
+.vault-day time{font-size:14px}
+.vault-day b{font-size:20px}
+.vault-day small{font-size:14px}
+.vault-note{font-size:13px}
+.interlude-terminal{font-size:14px}
+.lessons-list span{font-size:17px;font-weight:600;color:#3f4448}
+.lessons-list h3{font-size:30px}
+.lessons-list p{font-size:18px}
+.haru-title>p:last-child{font-size:18px}
+.haru-evolution span{font-size:13px}
+.haru-evolution p{font-size:16px}
+.release-intro>p:last-child{font-size:16px}
+.haru-releases time{font-size:14px}
+.haru-releases b{font-size:21px}
+.haru-releases small{font-size:15px}
+.haru-quote cite{font-size:13px}
+.letter-meta{font-size:15px}
+.letter-body>p:not(.eyebrow){font-size:20px}
+.home-copy>p:last-child{font-size:23px}
+.next-commit{font-size:12px}
+.timeline-rail a{font-size:11px}
+.footer{font-size:14px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .eyebrow{font-size:12px}
+  .chapter-mark{font-size:11px}
+  .hero-bottom p,.section-copy>p:last-child,.why-head>p:last-child{font-size:16px}
+  .why-grid p,.project-story p,.vault-intro>p:not(.eyebrow),.lessons-list p,.haru-title>p:last-child{font-size:16px}
+  .lessons-list span{font-size:14px}
+  .letter-body>p:not(.eyebrow){font-size:18px}
+  .haru-releases time{font-size:12px}
+  .haru-releases small{font-size:14px}
+  .next-commit{font-size:10px}
+}
