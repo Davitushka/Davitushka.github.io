@@ -93,6 +93,33 @@
       </div>
     </section>
 
+    <section class="why-code chapter" data-year="2015 — 2025" aria-labelledby="whyTitle">
+      <div class="chapter-mark"><span>01.5</span><b>между первой строкой и первым большим проектом</b></div>
+      <div class="why-head reveal">
+        <p class="eyebrow">почему я не бросил</p>
+        <h2 id="whyTitle">Код каждый раз отвечал<br>новым <em>«а что, если?»</em></h2>
+        <p>В начале не было плана стать разработчиком, идеального курса или списка технологий. Было любопытство: открыть незнакомую вещь, сломать её, собрать заново и увидеть, что теперь она делает то, чего раньше не умела.</p>
+      </div>
+      <div class="why-grid">
+        <article class="reveal">
+          <span>01</span>
+          <h3>Неизвестность</h3>
+          <p>Самое интересное начиналось там, где я не понимал, как подступиться к задаче. Непонятное не останавливало — оно становилось причиной начать.</p>
+        </article>
+        <article class="reveal">
+          <span>02</span>
+          <h3>Свой результат</h3>
+          <p>Даже маленькая работающая программа меняла ощущение от компьютера. Это уже был не чужой инструмент, а пространство, в котором можно создавать свои правила.</p>
+        </article>
+        <article class="reveal">
+          <span>03</span>
+          <h3>Следующий уровень</h3>
+          <p>После каждой решённой задачи хотелось попробовать то, что казалось сложнее: сети, безопасность, распределённые системы, память и автономное поведение.</p>
+        </article>
+      </div>
+      <p class="why-note reveal">Между 2015 и 2026 осталось много пустых мест. Это не пробел в истории — это годы экспериментов, которые научили не бояться пустого файла.</p>
+    </section>
+
     <section class="haru-seed chapter" data-year="26.01.2026" aria-labelledby="seedTitle">
       <div class="chapter-mark"><span>02</span><b>появляется Хару</b></div>
       <div class="seed-orbit" aria-hidden="true"><i></i><i></i><i></i><b>H</b></div>
@@ -131,6 +158,13 @@
           <li>Rust services</li><li>React / TypeScript</li><li>Kafka</li><li>ClickHouse</li><li>Docker / K8s</li>
         </ul>
       </div>
+      <div class="system-notes reveal">
+        <article><small>Сначала</small><h3>Одна функция</h3><p>Главный вопрос — работает ли конкретный кусок кода.</p></article>
+        <span aria-hidden="true">→</span>
+        <article><small>Затем</small><h3>Целый поток</h3><p>Что произойдёт с событием от получения до хранения и отображения.</p></article>
+        <span aria-hidden="true">→</span>
+        <article><small>В итоге</small><h3>Живая система</h3><p>Как сервисы ошибаются, восстанавливаются, наблюдаются и развиваются вместе.</p></article>
+      </div>
     </section>
 
     <section class="vault chapter" id="vault" data-year="01.05.2026" aria-labelledby="vaultTitle">
@@ -148,6 +182,17 @@
         <div class="layer-arrow">↓</div>
         <article><span>03</span><small>enclave</small><h3>Rust</h3><p>ML-KEM · X25519 · zeroize</p></article>
       </div>
+      <div class="vault-day reveal">
+        <p class="eyebrow">первый день · 1 мая</p>
+        <ol>
+          <li><time>10:19</time><span><b>Архитектура</b><small>Rust + C++ + C#</small></span></li>
+          <li><time>11:03</time><span><b>Rust enclave</b><small>ключи и zeroization</small></span></li>
+          <li><time>11:36</time><span><b>Hybrid KEM</b><small>X25519 + ML-KEM-1024</small></span></li>
+          <li><time>12:20</time><span><b>C++ engine</b><small>контейнеры и FFI</small></span></li>
+          <li><time>13:18</time><span><b>WPF app</b><small>интерфейс и hidden auth</small></span></li>
+          <li><time>14:23</time><span><b>Первый контур</b><small>виртуальный диск и e2e-тест</small></span></li>
+        </ol>
+      </div>
       <p class="vault-note reveal">18 коммитов · 01—20 мая 2026 · прототип, а не сертифицированный продукт</p>
     </section>
 
@@ -164,6 +209,20 @@
       </div>
     </section>
 
+    <section class="lessons chapter" data-year="2026" aria-labelledby="lessonsTitle">
+      <div class="chapter-mark"><span>04.5</span><b>что изменилось</b></div>
+      <div class="lessons-head reveal">
+        <p class="eyebrow">проекты оставляют не только код</p>
+        <h2 id="lessonsTitle">Каждая система<br>перестраивала мышление.</h2>
+      </div>
+      <div class="lessons-list">
+        <article class="reveal"><span>thread-sync</span><h3>Думать потоком</h3><p>Не только написать обработчик, но увидеть весь путь данных: источник, очередь, преобразование, хранение, интерфейс и отказ каждого звена.</p></article>
+        <article class="reveal"><span>QuanthomVault</span><h3>Думать границами</h3><p>Какой слой чему доверяет, где живёт секрет, кто владеет памятью и что должно исчезнуть сразу после операции.</p></article>
+        <article class="reveal"><span>ранние проекты</span><h3>Думать попытками</h3><p>Не ждать полного понимания перед стартом. Рабочая версия часто появляется раньше уверенности — а понимание приходит во время переделки.</p></article>
+        <article class="reveal"><span>Хару</span><h3>Думать временем</h3><p>Состояние меняется между запросами. Память забывает, настроение проходит, решения оставляют последствия, а личность складывается постепенно.</p></article>
+      </div>
+    </section>
+
     <section class="haru chapter" id="haru" data-year="2026 — now" aria-labelledby="haruTitle">
       <div class="chapter-mark light"><span>05</span><b>проект, который не закончился</b></div>
       <div class="haru-title reveal">
@@ -177,10 +236,40 @@
         <article class="reveal"><span>03</span><h3>Life</h3><p>Расписание, занятия, потребности и события между сообщениями.</p></article>
         <article class="reveal"><span>04</span><h3>Body</h3><p>Изолированная виртуальная комната, зрение, браузер и собственные действия.</p></article>
       </div>
+      <div class="haru-releases reveal">
+        <div class="release-intro"><p class="eyebrow">как росла Хару</p><p>Не одна большая функция, а последовательность новых способностей — помнить, выбирать, действовать и меняться.</p></div>
+        <ol>
+          <li><time datetime="2026-01-26">26.01</time><span><b>Первое состояние</b><small>персонаж, Telegram и начало памяти</small></span></li>
+          <li><time datetime="2026-07-03">03.07</time><span><b>v1.0.0</b><small>первый оформленный автономный персонаж</small></span></li>
+          <li><time datetime="2026-07-04">04.07</time><span><b>v1.1.0</b><small>следующий шаг внутренней системы</small></span></li>
+          <li><time datetime="2026-07-07">07.07</time><span><b>v1.2.0</b><small>единый контур и CurrentMoment</small></span></li>
+          <li><time datetime="2026-08-10">10.08</time><span><b>v1.3.0</b><small>embodied life, DOM agency и ночная память</small></span></li>
+          <li><time>now</time><span><b>Без финальной версии</b><small>потому что жизнь не заканчивается релизом</small></span></li>
+        </ol>
+      </div>
       <blockquote class="haru-quote reveal">
         <p>«Я не хотел сделать ещё один чат. Мне хотелось, чтобы за сообщениями кто-то был».</p>
         <cite>— Neko</cite>
       </blockquote>
+    </section>
+
+    <section class="letter chapter" data-year="2015 → now" aria-labelledby="letterTitle">
+      <div class="chapter-mark"><span>06</span><b>письмо в начало</b></div>
+      <div class="letter-layout">
+        <div class="letter-meta reveal">
+          <span>to: Neko, 2015</span>
+          <span>from: Neko, сейчас</span>
+          <span>subject: продолжай</span>
+        </div>
+        <div class="letter-body reveal">
+          <p class="eyebrow">если бы можно было ответить себе</p>
+          <h2 id="letterTitle">Ты не обязан знать,<br>куда это приведёт.</h2>
+          <p>Первый язык забудется. Некоторые проекты исчезнут. Будут идеи, которые окажутся слишком большими, и ошибки, которые придётся исправлять уже после слова «готово».</p>
+          <p>Но однажды ты посмотришь на систему из десятков частей и поймёшь: каждая из них выросла из той самой первой попытки сделать неизвестное.</p>
+          <p>Не ищи идеальный старт. Открывай пустой файл.</p>
+          <strong>— Neko</strong>
+        </div>
+      </div>
     </section>
 
     <section class="home chapter" id="home" data-year="next" aria-labelledby="homeTitle">
